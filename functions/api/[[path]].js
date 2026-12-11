@@ -33,10 +33,14 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT)`
 ];
 
+// colunas novas em bancos já existentes
+const MIGRACOES = [`ALTER TABLE lancamentos ADD COLUMN horas REAL`];
+
 let schemaPronto = false;
 async function garantirSchema(db) {
   if (schemaPronto) return;
   await db.batch(SCHEMA.map(s => db.prepare(s)));
+  for (const m of MIGRACOES) { try { await db.prepare(m).run(); } catch (e) { /* coluna já existe */ } }
   schemaPronto = true;
 }
 
@@ -80,7 +84,8 @@ function limparLanc(b) {
   const l = {
     id: ID(b.id), data: DATA(b.data), tipo: ['entrada', 'saida', 'retirada'].includes(b.tipo) ? b.tipo : null,
     valor: CENTS(b.valor), categoria: TXT(b.categoria, 60), forma: TXT(b.forma, 20), descricao: TXT(b.descricao, 300),
-    cliente: TXT(b.cliente, 120), origem: TXT(b.origem, 40), parte: TXT(b.parte, 20), atendimento_id: b.atendimento_id ? ID(b.atendimento_id) : null
+    cliente: TXT(b.cliente, 120), origem: TXT(b.origem, 40), parte: TXT(b.parte, 20), atendimento_id: b.atendimento_id ? ID(b.atendimento_id) : null,
+    horas: Number.isFinite(+b.horas) && +b.horas > 0 && +b.horas <= 24 ? +b.horas : null
   };
   if (!l.id || !l.data || !l.tipo || l.valor === null) return null;
   return l;
@@ -95,10 +100,10 @@ function limparAtend(b) {
   return a;
 }
 const salvarLanc = (db, l) => db.prepare(
-  `INSERT INTO lancamentos (id,data,tipo,valor,categoria,forma,descricao,cliente,origem,parte,atendimento_id)
-   VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11)
-   ON CONFLICT(id) DO UPDATE SET data=?2,tipo=?3,valor=?4,categoria=?5,forma=?6,descricao=?7,cliente=?8,origem=?9,parte=?10,atendimento_id=?11`
-).bind(l.id, l.data, l.tipo, l.valor, l.categoria, l.forma, l.descricao, l.cliente, l.origem, l.parte, l.atendimento_id);
+  `INSERT INTO lancamentos (id,data,tipo,valor,categoria,forma,descricao,cliente,origem,parte,atendimento_id,horas)
+   VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)
+   ON CONFLICT(id) DO UPDATE SET data=?2,tipo=?3,valor=?4,categoria=?5,forma=?6,descricao=?7,cliente=?8,origem=?9,parte=?10,atendimento_id=?11,horas=?12`
+).bind(l.id, l.data, l.tipo, l.valor, l.categoria, l.forma, l.descricao, l.cliente, l.origem, l.parte, l.atendimento_id, l.horas);
 const salvarAtend = (db, a) => db.prepare(
   `INSERT INTO atendimentos (id,cliente,servico,origem,data_sessao,valor_total,status,obs)
    VALUES (?1,?2,?3,?4,?5,?6,?7,?8)
@@ -164,7 +169,7 @@ export async function onRequest({ request, env, params }) {
   }
   if (path === '/config' && method === 'PUT') {
     const b = await body();
-    const permitidas = ['meta_mensal', 'custo_fixo_mensal', 'saldo_inicial', 'nome'];
+    const permitidas = ['meta_mensal', 'custo_fixo_mensal', 'saldo_inicial', 'nome', 'calc'];
     const stm = Object.entries(b).filter(([k]) => permitidas.includes(k)).map(([k, v]) =>
       db.prepare('INSERT INTO config (chave, valor) VALUES (?1, ?2) ON CONFLICT(chave) DO UPDATE SET valor = ?2').bind(k, JSON.stringify(v)));
     if (stm.length) await db.batch(stm);

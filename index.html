@@ -172,13 +172,28 @@ button,input,select,textarea{font:inherit;color:inherit}
   <section class="view hide" id="v-rel"></section>
 
   <!-- ============ AJUSTES ============ -->
+  <style>
+  .stack{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--bg);margin:16px 0 12px}
+  .stack i{display:block;height:100%}
+  .brk{display:grid;gap:8px}
+  .brk div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+  .brk span{color:var(--soft)}
+  .brk span i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+  .ptab{margin-top:12px;display:grid}
+  .ptab>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 2px;border-top:1px solid var(--line);font-size:15px}
+  .ptab>div b{min-width:74px;text-align:right}
+  .ptab .ph{border-top:0;font-size:12px;color:var(--soft);font-weight:700;line-height:1.2}
+  .ptab .ph span:not(:first-child){min-width:74px;text-align:right}
+  .ptab .ph small{font-weight:500}
+  </style>
+  <section class="view hide" id="v-preco"></section>
   <section class="view hide" id="v-aj"></section>
 </div>
 
 <!-- ============ NAV + FAB ============ -->
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(760px,100%)}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(760px,100%)}
 .tabs button{border:0;background:transparent;padding:8px 2px 10px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;min-height:58px}
 .tabs svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--acc)}
@@ -189,6 +204,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <button data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-v="lanc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lançamentos</button>
   <button data-v="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Relatórios</button>
+  <button data-v="preco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Preço</button>
   <button data-v="aj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
 <button class="fab hide" id="fab" aria-label="Novo lançamento">+</button>
@@ -212,7 +228,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .opt{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
 .opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 :root:not([data-theme=light]) .opt[aria-pressed=true]{color:light-dark(#fff,#1b1416)}
-.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
 .typeswitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);padding:5px;border-radius:14px}
 .typeswitch button{min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:700;cursor:pointer;color:var(--soft)}
 .typeswitch button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -233,6 +249,7 @@ const SERVICOS = ['Tattoo', 'Combo promocional', 'Flash', 'Retoque', 'Venda de p
 const SESSAO = ['Tattoo', 'Tattoo personalizada', 'Combo promocional', 'Flash', 'Retoque'];
 const ORIGENS = ['Instagram', 'WhatsApp', 'Site', 'Google', 'Indicação', 'Já era cliente', 'Outro'];
 const FORMAS = ['Pix', 'Dinheiro'];
+const TEMPOS = [['30 min', .5], ['1h', 1], ['1h30', 1.5], ['2h', 2], ['2h30', 2.5], ['3h', 3], ['4h', 4], ['5h', 5], ['6h+', 6]];
 // tipo: material = gasto por tattoo, fixo = conta do mês, inv = investimento
 const DESPESAS = [
   ['Materiais descartáveis', 'material', 'Agulhas, cartuchos, luvas, filme, papel'],
@@ -271,7 +288,7 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 /* ================= dados / API ================= */
 let S = { lancamentos: [], atendimentos: [], config: {} };
 let DEMO = false;
-const DEMO_KEY = 'caixa-raquel-demo-v2';
+const DEMO_KEY = 'caixa-raquel-demo-v3';
 const api = async (path, opts = {}) => {
   const r = await fetch('/api' + path, { credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...opts });
   if (r.status === 401) { mostrarLogin(); throw new Error('login'); }
@@ -311,10 +328,11 @@ function dadosDemo() {
     for (let i = 0; i < n; i++) {
       const sv = pick(['Tattoo', 'Tattoo', 'Tattoo', 'Combo promocional', 'Combo promocional', 'Flash']);
       const v = sv === 'Combo promocional' ? pick([22000, 25000, 20000]) : sv === 'Flash' ? pick([16000, 18000, 23000]) : pick([25000, 30000, 35000, 45000, 60000, 80000]);
-      L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: v, categoria: sv, forma: rnd() < .78 ? 'Pix' : 'Dinheiro', cliente: pick(nomes), origem: pick(['Instagram', 'Instagram', 'Instagram', 'Indicação', 'Indicação', 'WhatsApp', 'Site', 'Google', 'Já era cliente']), parte: 'integral', descricao: '' });
+      const hr = sv === 'Combo promocional' ? pick([2, 2.5]) : sv === 'Flash' ? 1.5 : Math.max(1, Math.round(v / 15000 * 2) / 2);
+      L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: v, horas: hr, categoria: sv, forma: rnd() < .78 ? 'Pix' : 'Dinheiro', cliente: pick(nomes), origem: pick(['Instagram', 'Instagram', 'Instagram', 'Indicação', 'Indicação', 'WhatsApp', 'Site', 'Google', 'Já era cliente']), parte: 'integral', descricao: '' });
     }
     const nr = 1 + Math.floor(rnd() * 3);
-    for (let i = 0; i < nr; i++) L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: 0, categoria: 'Retoque', forma: null, cliente: pick(nomes), origem: 'Já era cliente', parte: 'integral', descricao: '' });
+    for (let i = 0; i < nr; i++) L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: 0, horas: .5, categoria: 'Retoque', forma: null, cliente: pick(nomes), origem: 'Já era cliente', parte: 'integral', descricao: '' });
     if (rnd() < .5) L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: 4500, categoria: 'Venda de produtos', forma: 'Pix', cliente: '', origem: '', parte: 'integral', descricao: 'Pomada de cicatrização' });
     const g = (d, cat, v, desc) => L.push({ id: uid(), data: `${m}-${pad(Math.min(d, ult))}`, tipo: 'saida', valor: v, categoria: cat, forma: 'Pix', descricao: desc });
     g(3, 'Materiais descartáveis', 18000 + Math.floor(rnd() * 80) * 100, 'Cartuchos e luvas'); g(18, 'Materiais descartáveis', 9000, 'Filme e papel toalha');
@@ -361,20 +379,20 @@ function agrupar(ls, key) {
 
 /* ================= estado da tela ================= */
 let mes = mesDe(hoje()), view = 'inicio', filtro = 'todos', busca = '', periodo = 1;
-const TITULOS = { inicio: 'Início', lanc: 'Lançamentos', rel: 'Relatórios', aj: 'Ajustes' };
+const TITULOS = { inicio: 'Início', lanc: 'Lançamentos', rel: 'Relatórios', preco: 'Meu preço', aj: 'Ajustes' };
 function ir(v) {
   view = v;
   $$('.view').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v));
   $$('#tabs button').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#title').textContent = TITULOS[v];
-  $('#monthBox').classList.toggle('hide', v === 'aj');
+  $('#monthBox').classList.toggle('hide', v === 'aj' || v === 'preco');
   try { sessionStorage.setItem('caixa-view', v); } catch (e) {}
   render(); scrollTo(0, 0);
 }
 function render() {
   $('#mLabel').textContent = nomeMes(mes);
   $('#mNext').disabled = mes >= mesDe(hoje());
-  ({ inicio: rInicio, lanc: rLanc, rel: rRel, aj: rAj })[view]();
+  ({ inicio: rInicio, lanc: rLanc, rel: rRel, preco: rPreco, aj: rAj })[view]();
 }
 
 /* ================= INÍCIO ================= */
@@ -509,6 +527,105 @@ function rRel() {
 </div>`;
 }
 
+/* ================= PREÇO ================= */
+const CALC_PAD = { preco: 0, horas: 2, desenho: 1, hora: 4000, mat: null, outros: null };
+let calc = null;
+function baseCustos() {
+  const m0 = mesDe(hoje());
+  const ms = [0, 1, 2].map(k => addMes(m0, -k)).filter(x => S.lancamentos.some(l => mesDe(l.data) === x));
+  const ls = doPeriodo(ms.length ? ms : [m0]);
+  const se = sessoes(ls);
+  const outros = soma(ls, l => l.tipo === 'saida' && DTIPO[l.categoria] !== 'material');
+  const retRate = se.pagas ? se.gratis / se.pagas : 0;
+  return {
+    meses: ms.length || 1, se, retRate,
+    mat: se.pagas ? Math.round(se.material / se.pagas) : 0,          // material por tattoo paga, já com retoques
+    outros: se.pagas ? Math.round(outros / se.pagas) : 0              // luz, internet, divulgação, equipamentos por tattoo paga
+  };
+}
+const PRESETS = [
+  ['Mini · 1h', { horas: 1, preco: 15000 }], ['Média · 2h30', { horas: 2.5, preco: 35000 }], ['Grande · 4h', { horas: 4, preco: 60000 }],
+  ['Combo 4 minis · R$ 220', { horas: 2, preco: 22000 }], ['Combo 6 minis · R$ 250', { horas: 2.5, preco: 25000 }], ['Combo 10 micros · R$ 200', { horas: 2, preco: 20000 }]
+];
+const fmtH = h => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return hh ? `${hh}h${mm ? pad(mm) : ''}` : `${mm} min`; };
+function rPreco() {
+  const b = baseCustos();
+  if (!calc) calc = { ...CALC_PAD, ...(S.config.calc || {}) };
+  if (!calc.preco) calc.preco = Math.round((b.se.ticket || 30000) / 1000) * 1000;
+  const mat = calc.mat ?? b.mat, outros = calc.outros ?? b.outros;
+  const custo = mat + outros, horasTot = (+calc.horas || 0) + (+calc.desenho || 0);
+  const sobra = calc.preco - custo, porHora = horasTot ? Math.round(sobra / horasTot) : 0;
+  const precoMeta = custo + Math.round(calc.hora * horasTot);
+  const ok = porHora >= calc.hora, cobre = sobra > 0;
+  const cor = ok ? 'var(--in)' : cobre ? 'var(--ret)' : 'var(--out)';
+  const tot = Math.max(calc.preco, custo, 1);
+  const seg = (v, c, n) => v > 0 ? `<i style="width:${(v / tot) * 100}%;background:${c}" title="${n}"></i>` : '';
+  // serviços reais com tempo registrado
+  const m0 = mesDe(hoje()), ls3 = doPeriodo([0, 1, 2, 3, 4, 5].map(k => addMes(m0, -k)));
+  const comH = ls3.filter(l => l.tipo === 'entrada' && l.valor > 0 && SESSAO.includes(l.categoria) && l.horas > 0);
+  const reais = [...new Set(comH.map(l => l.categoria))].map(c => {
+    const x = comH.filter(l => l.categoria === c), pm = soma(x) / x.length, hm = x.reduce((s, l) => s + l.horas, 0) / x.length;
+    return { c, n: x.length, pm, hm, ph: Math.round((pm - custo) / (hm + (+calc.desenho || 0))) };
+  }).sort((a, b) => b.n - a.n);
+
+  $('#v-preco').innerHTML = `
+  <div class="card">
+    <h2>Esse preço vale a pena?</h2>
+    <p class="muted" style="margin:6px 0 14px">Coloque o preço de uma tattoo e quanto tempo ela leva. O app usa os seus gastos reais para mostrar quanto sobra para você por hora.</p>
+    <div class="chips" style="flex-wrap:wrap;overflow:visible">${PRESETS.map(([n], i) => `<button class="chip" data-pre="${i}">${n}</button>`).join('')}</div>
+    <div class="fg" style="margin-top:16px">
+      <label class="fl">Preço que você cobra<div class="money"><span>R$</span><input class="inp" id="kPreco" inputmode="decimal" value="${fmtMoneyInput(calc.preco)}"></div></label>
+      <div class="r2">
+        <label class="fl">Tatuando (horas)<input class="inp" id="kHoras" type="number" inputmode="decimal" min="0" step="0.5" value="${calc.horas}"></label>
+        <label class="fl">Desenho e preparo (horas)<input class="inp" id="kDes" type="number" inputmode="decimal" min="0" step="0.5" value="${calc.desenho}"></label>
+      </div>
+      <label class="fl">Quanto você quer ganhar por hora<em>Pense no valor do seu trabalho: o que seria justo receber por cada hora.</em><div class="money"><span>R$</span><input class="inp" id="kHora" inputmode="decimal" value="${fmtMoneyInput(calc.hora)}" style="font-size:20px;min-height:50px"></div></label>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:${cor};border-width:2px">
+    <div class="muted">${horasTot ? `Em ${fmtH(horasTot)} de trabalho, sobra para você` : 'Coloque as horas para calcular'}</div>
+    <div class="serif num" style="font-size:clamp(40px,11vw,56px);font-weight:600;line-height:1.05;color:${cor}">${R0(porHora)}<span style="font:600 18px Manrope"> por hora</span></div>
+    <p style="margin:8px 0 0;font-weight:700;color:${cor}">${ok ? `✓ Vale a pena: acima dos ${R0(calc.hora)}/h que você quer.` : cobre ? `Paga os custos, mas fica abaixo dos ${R0(calc.hora)}/h que você quer.` : '✕ Esse preço não cobre nem os gastos.'}</p>
+    <div class="stack" aria-hidden="true">${seg(mat, 'var(--out)', 'Material')}${seg(outros, '#c4677a', 'Outros gastos')}${seg(Math.max(0, sobra), 'var(--in)', 'Para você')}</div>
+    <div class="brk">
+      <div><span><i style="background:var(--out)"></i>Material (com retoques grátis)</span><b class="num">${R(mat)}</b></div>
+      <div><span><i style="background:#c4677a"></i>Outros gastos do estúdio</span><b class="num">${R(outros)}</b></div>
+      <div><span><i style="background:var(--in)"></i>Fica para você</span><b class="num" style="color:${cor}">${R(sobra)}</b></div>
+    </div>
+    ${!ok && horasTot ? `<p class="why">Para ganhar <b>${R0(calc.hora)}</b> por hora nessa tattoo, o preço precisaria ser <b>${R0(precoMeta)}</b>.</p>` : ''}
+  </div>
+
+  <div class="card"><h2>Tabela de preço<small>para ganhar ${R0(calc.hora)}/h</small></h2>
+    <div class="ptab"><div class="ph"><span>Tempo tatuando</span><span>Preço sugerido</span></div>
+    ${[0.5, 1, 1.5, 2, 3, 4, 5, 6].map(h => `<div><span>${fmtH(h)}</span><b class="num" style="color:var(--in)">${R0(custo + calc.hora * (h + (+calc.desenho || 0)))}</b></div>`).join('')}</div>
+    <p class="why">Cada preço já inclui ${fmtH(+calc.desenho || 0)} de desenho e preparo e ${R0(custo)} de material e gastos. Abaixo de <b>${R0(custo)}</b>, qualquer tattoo dá prejuízo. Use a tabela como referência na hora de passar orçamento.</p>
+  </div>
+
+  <div class="card"><h2>De onde vêm os custos</h2>
+    <p class="muted" style="margin:6px 0 12px">Calculado com os seus lançamentos ${b.meses === 1 ? 'deste mês' : `dos últimos ${b.meses} meses`}: ${b.se.pagas} tattoos pagas, ${b.se.gratis} retoques grátis e ${R0(b.se.material)} de material.</p>
+    <div class="r2">
+      <label class="fl">Material por tattoo<em>auto: ${R(b.mat)}</em><div class="money"><span>R$</span><input class="inp" id="kMat" inputmode="decimal" value="${calc.mat == null ? '' : fmtMoneyInput(calc.mat)}" placeholder="${fmtMoneyInput(b.mat) || '0'}" style="font-size:18px;min-height:50px"></div></label>
+      <label class="fl">Outros gastos por tattoo<em>auto: ${R(b.outros)}</em><div class="money"><span>R$</span><input class="inp" id="kOut" inputmode="decimal" value="${calc.outros == null ? '' : fmtMoneyInput(calc.outros)}" placeholder="${fmtMoneyInput(b.outros) || '0'}" style="font-size:18px;min-height:50px"></div></label>
+    </div>
+    <p class="why">${b.retRate ? `A cada 10 tattoos, cerca de <b>${Math.round(b.retRate * 10)}</b> voltam para retoque grátis, então o material de cada tattoo já inclui esse retoque. ` : ''}<b>Outros gastos</b> são luz, internet, divulgação e equipamentos divididos pelas tattoos. Deixe os campos vazios para usar o cálculo automático. Em combos, o material pode ser maior (troca de agulha entre as tattoos); se quiser, ajuste aqui.</p>
+  </div>
+
+  <div class="card"><h2>Suas tattoos de verdade<small>últimos 6 meses</small></h2>
+    ${reais.length ? `<div class="hb">${reais.map(r => `<div class="r"><span class="n">${esc(r.c)} <span class="muted">· ${r.n}x · ~${fmtH(r.hm)}</span></span><span class="p num"><b style="color:${r.ph >= calc.hora ? 'var(--in)' : r.ph > 0 ? 'var(--ret)' : 'var(--out)'}">${R0(r.ph)}/h</b></span><span class="tr"><i style="width:${Math.max(2, Math.min(100, pct(Math.max(0, r.ph), calc.hora * 1.5)))}%;background:${r.ph >= calc.hora ? 'var(--in)' : 'var(--ret)'}"></i></span></div>`).join('')}</div>
+    <p class="why">Quanto sobrou por hora, em média, em cada tipo de serviço. Verde = acima do que você quer ganhar.</p>`
+    : `<p class="muted" style="margin:8px 0 0">Ao registrar uma entrada, marque <b>quanto tempo levou</b>. Depois de algumas tattoos, aparece aqui quanto cada tipo de serviço rende por hora de verdade.</p>`}
+  </div>`;
+}
+let calcT;
+function lerCalc() {
+  const n = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return Number.isFinite(v) && v >= 0 ? v : 0; };
+  calc.preco = parseMoney($('#kPreco').value); calc.horas = n('#kHoras'); calc.desenho = n('#kDes'); calc.hora = parseMoney($('#kHora').value);
+  calc.mat = $('#kMat').value.trim() ? parseMoney($('#kMat').value) : null;
+  calc.outros = $('#kOut').value.trim() ? parseMoney($('#kOut').value) : null;
+  clearTimeout(calcT); calcT = setTimeout(() => salvarConfig({ calc: { horas: calc.horas, desenho: calc.desenho, hora: calc.hora, mat: calc.mat, outros: calc.outros } }).catch(() => {}), 1200);
+}
+
 /* ================= AJUSTES ================= */
 function rAj() {
   const c = S.config;
@@ -523,7 +640,8 @@ function rAj() {
     <li><span>1</span><div><b>Fez uma tattoo?</b> Toque no + e registre uma <b>Entrada</b>. Retoque grátis também: escolha <b>Retoque</b> e marque <b>Grátis</b>.</div></li>
     <li><span>2</span><div><b>Comprou material?</b> Registre um <b>Gasto</b> na categoria certa. É assim que o app calcula quanto cada tattoo gasta.</div></li>
     <li><span>3</span><div><b>Pegou dinheiro para você?</b> Registre uma <b>Retirada</b>. Assim o app separa o dinheiro do estúdio do seu.</div></li>
-    <li><span>4</span><div>No fim do mês, olhe os <b>Relatórios</b>.</div></li>
+    <li><span>4</span><div>Na aba <b>Preço</b>, confira se o que você cobra vale a pena.</div></li>
+    <li><span>5</span><div>No fim do mês, olhe os <b>Relatórios</b>.</div></li>
   </ul></div>
   <div class="card fg"><h2>Cópia de segurança</h2><p class="muted" style="margin:0">Baixe uma planilha com todos os lançamentos. Abre no Excel e no Google Planilhas.</p><button class="btn" id="exp">Baixar planilha (CSV)</button></div>
   ${DEMO ? `<div class="card fg"><h2>Demonstração</h2><button class="btn" id="resetDemo">Recomeçar dados de exemplo</button></div>` : `<button class="btn danger" id="sair">Sair do app</button>`}`;
@@ -556,6 +674,7 @@ function formLanc({ tipo = 'entrada', l = null } = {}) {
     <div class="fl hide" id="gratisBox">Retoque${opts('gratis', ['Grátis', 'Cobrei'], gratis ? 'Grátis' : 'Cobrei')}</div>
     <label class="fl">Cliente<em>opcional</em><input class="inp" id="fCli" value="${esc(l.cliente || '')}" placeholder="Nome da cliente" autocomplete="off"></label>
     <div class="fl pago">Forma de pagamento${opts('forma', FORMAS, l.forma || 'Pix')}</div>
+    <div class="fl" id="tempoBox">Quanto tempo levou?<em>opcional · ajuda a saber quanto você ganha por hora</em>${opts('tempo', TEMPOS.map(t => t[0]), (TEMPOS.find(t => t[1] === l.horas) || [''])[0])}</div>
     <div class="fl">Como a cliente chegou?<em>opcional · ajuda a saber qual divulgação funciona</em>${opts('orig', ORIGENS, l.origem || '')}</div>`;
   const sai = `<div class="fl">Categoria<div class="opts" role="group" data-name="cat">${DESPESAS.map(([n, , d]) => `<button type="button" class="opt" data-v="${esc(n)}" aria-pressed="${n === (l.categoria || '')}" title="${esc(d)}">${esc(n)}</button>`).join('')}</div></div>
     <div class="fl">Forma de pagamento${opts('formaS', FORMAS, l.forma || 'Pix')}</div>`;
@@ -590,7 +709,7 @@ async function enviarLanc(f) {
   if (!data) { toast('Escolha a data'); return; }
   const old = S.lancamentos.find(x => x.id === f.dataset.id) || {};
   const lanc = { ...old, id, data, tipo, valor, descricao: $('#fDesc').value.trim(), parte: 'integral', atendimento_id: null };
-  if (tipo === 'entrada') Object.assign(lanc, { categoria: val('serv'), forma: gratis ? null : val('forma'), cliente: $('#fCli')?.value.trim() || '', origem: val('orig') });
+  if (tipo === 'entrada') Object.assign(lanc, { horas: (TEMPOS.find(t => t[0] === val('tempo')) || [0, null])[1], categoria: val('serv'), forma: gratis ? null : val('forma'), cliente: $('#fCli')?.value.trim() || '', origem: val('orig') });
   else if (tipo === 'saida') {
     const cat = val('cat'); if (!cat) { toast('Escolha a categoria'); return; }
     Object.assign(lanc, { categoria: cat, forma: val('formaS'), cliente: null, origem: null, parte: null });
@@ -613,6 +732,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.novo) return formLanc({ tipo: b.dataset.novo });
   if (b.dataset.f) { filtro = b.dataset.f; return rLanc(); }
   if (b.dataset.per) { periodo = +b.dataset.per; return rRel(); }
+  if (b.dataset.pre) { const p = PRESETS[+b.dataset.pre][1]; calc.horas = p.horas; calc.preco = p.preco; rPreco(); return; }
   if (b.dataset.edit) { const l = S.lancamentos.find(x => x.id === b.dataset.edit); if (l) formLanc({ tipo: l.tipo, l }); return; }
   if (b.dataset.tipo) {
     const f = $('#fLanc'); f.dataset.tipo = b.dataset.tipo;
@@ -626,7 +746,7 @@ document.addEventListener('click', async e => {
     const g = b.closest('.opts');
     const was = b.getAttribute('aria-pressed') === 'true';
     $$('.opt', g).forEach(x => x.setAttribute('aria-pressed', 'false'));
-    b.setAttribute('aria-pressed', g.dataset.name === 'orig' && was ? 'false' : 'true');
+    b.setAttribute('aria-pressed', (g.dataset.name === 'orig' || g.dataset.name === 'tempo') && was ? 'false' : 'true');
     if (g.dataset.name === 'serv' || g.dataset.name === 'gratis') atualizarGratis();
     return;
   }
@@ -647,7 +767,8 @@ document.addEventListener('submit', e => {
   if (e.target.id === 'fLanc') enviarLanc(e.target);
   if (e.target.id === 'loginForm') entrar();
 });
-document.addEventListener('input', e => { if (e.target.id === 'busca') { busca = e.target.value; const pos = e.target.selectionStart; rLanc(); const i = $('#busca'); i.focus(); i.setSelectionRange(pos, pos); } });
+document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#v-preco')) { lerCalc(); const id = e.target.id, raw = e.target.value, pos = e.target.selectionStart; rPreco(); const el = $('#' + id); if (el) { el.value = raw; el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) {} } return; }
+  if (e.target.id === 'busca') { busca = e.target.value; const pos = e.target.selectionStart; rLanc(); const i = $('#busca'); i.focus(); i.setSelectionRange(pos, pos); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharSheet(); });
 $('#scrim').addEventListener('click', fecharSheet);
 
