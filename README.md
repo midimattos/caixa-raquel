@@ -1,6 +1,6 @@
 # Caixa do Estúdio · Raquel Arte Tattoo
 
-App de fluxo de caixa: entradas, sinais, gastos, retiradas e relatórios.
+App de fluxo de caixa: entradas, retoques grátis, gastos com material, retiradas e relatórios.
 Roda na Cloudflare Pages, com banco D1. Não tem etapa de build.
 
 ## Configuração na Cloudflare

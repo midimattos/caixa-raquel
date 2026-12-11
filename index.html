@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caixa do Estúdio</title>
-<meta name="claude:search" content="App de fluxo de caixa para um estúdio de tatuagem. A pessoa registra entradas, sinais, despesas e retiradas pelo celular e vê relatórios simples de quanto entrou, saiu e sobrou, para onde vai o dinheiro e de onde vêm as clientes. Visual rosé com cartões, barras e abas no rodapé.">
+<meta name="claude:search" content="App de fluxo de caixa para um estúdio de tatuagem. A pessoa registra entradas, retoques grátis, gastos com material e retiradas pelo celular e vê relatórios simples de quanto entrou, saiu e sobrou, para onde vai o dinheiro e de onde vêm as clientes. Visual rosé com cartões, barras e abas no rodapé.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f0ed">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -143,20 +143,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   </style>
   <section class="view hide" id="v-lanc"></section>
 
-  <!-- ============ AGENDA ============ -->
-  <style>
-  .ag{display:grid;gap:10px}
-  .agc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
-  .agc .h{display:flex;justify-content:space-between;gap:10px;align-items:start}
-  .agc .h b{font-size:17px}
-  .date{flex:none;text-align:center;background:var(--accbg);color:var(--acc);border-radius:12px;padding:6px 10px;font-weight:800;line-height:1.1}
-  .date small{display:block;font-size:11px;font-weight:700;text-transform:uppercase}
-  .paid{height:8px;border-radius:999px;background:var(--bg);overflow:hidden}
-  .paid i{display:block;height:100%;background:var(--in)}
-  .agc .acts{display:flex;gap:8px;flex-wrap:wrap}
-  .late{color:var(--out);font-weight:700}
-  </style>
-  <section class="view hide" id="v-agenda"></section>
 
   <!-- ============ RELATÓRIOS ============ -->
   <style>
@@ -192,7 +178,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <!-- ============ NAV + FAB ============ -->
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(760px,100%)}
+.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(760px,100%)}
 .tabs button{border:0;background:transparent;padding:8px 2px 10px;display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--soft);cursor:pointer;min-height:58px}
 .tabs svg{width:24px;height:24px}
 .tabs button[aria-current=page]{color:var(--acc)}
@@ -202,7 +188,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 <nav class="tabs hide" id="tabs" aria-label="Seções"><div>
   <button data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-v="lanc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lançamentos</button>
-  <button data-v="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sinais</button>
   <button data-v="rel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Relatórios</button>
   <button data-v="aj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
 </div></nav>
@@ -244,22 +229,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 <script>
 {
 /* ================= constantes ================= */
-const SERVICOS = ['Tattoo personalizada', 'Combo promocional', 'Flash', 'Retoque', 'Venda de produtos', 'Outros'];
+const SERVICOS = ['Tattoo', 'Combo promocional', 'Flash', 'Retoque', 'Venda de produtos', 'Outros'];
+const SESSAO = ['Tattoo', 'Tattoo personalizada', 'Combo promocional', 'Flash', 'Retoque'];
 const ORIGENS = ['Instagram', 'WhatsApp', 'Site', 'Google', 'Indicação', 'Já era cliente', 'Outro'];
 const FORMAS = ['Pix', 'Dinheiro'];
 // tipo: material = gasto por tattoo, fixo = conta do mês, inv = investimento
 const DESPESAS = [
   ['Materiais descartáveis', 'material', 'Agulhas, cartuchos, luvas, filme, papel'],
   ['Tintas', 'material', 'Tintas e diluentes'],
-  ['Higiene e esterilização', 'material', 'Álcool, desinfetantes, autoclave'],
+  ['Higiene e esterilização', 'material', 'Álcool, desinfetantes'],
   ['Pomadas e pós-cuidado', 'material', 'Pomadas e filmes para a cliente'],
-  ['Aluguel', 'fixo', 'Aluguel do espaço'],
-  ['Luz, água e internet', 'fixo', 'Contas da casa ou do estúdio'],
-  ['Celular e apps', 'fixo', 'Plano do celular, apps pagos'],
-  ['Divulgação', 'var', 'Anúncios, impressão, brindes'],
+  ['Luz, água e internet', 'fixo', 'Contas'],
+  ['Divulgação', 'var', 'Anúncios, impressão'],
   ['Equipamentos', 'inv', 'Máquina, fonte, maca, luminária'],
-  ['Cursos e eventos', 'inv', 'Cursos, convenções'],
-  ['Transporte', 'var', 'Combustível, passagem, frete'],
   ['Outros gastos', 'var', '']
 ];
 const DTIPO = Object.fromEntries(DESPESAS.map(d => [d[0], d[1]]));
@@ -289,7 +271,7 @@ const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.ad
 /* ================= dados / API ================= */
 let S = { lancamentos: [], atendimentos: [], config: {} };
 let DEMO = false;
-const DEMO_KEY = 'caixa-raquel-demo-v1';
+const DEMO_KEY = 'caixa-raquel-demo-v2';
 const api = async (path, opts = {}) => {
   const r = await fetch('/api' + path, { credentials: 'same-origin', headers: { 'content-type': 'application/json' }, ...opts });
   if (r.status === 401) { mostrarLogin(); throw new Error('login'); }
@@ -311,12 +293,6 @@ async function apagarLanc(id) {
   S.lancamentos = S.lancamentos.filter(l => l.id !== id);
   if (DEMO) salvarDemo();
 }
-async function apagarAtend(id) {
-  if (!DEMO) await api('/atendimentos/' + id, { method: 'DELETE' });
-  S.atendimentos = S.atendimentos.filter(a => a.id !== id);
-  S.lancamentos = S.lancamentos.filter(l => l.atendimento_id !== id);
-  if (DEMO) salvarDemo();
-}
 async function salvarConfig(c) {
   if (!DEMO) await api('/config', { method: 'PUT', body: JSON.stringify(c) });
   Object.assign(S.config, c);
@@ -327,35 +303,30 @@ function dadosDemo() {
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const pick = a => a[Math.floor(rnd() * a.length)];
   const nomes = ['Ana Paula', 'Bruna', 'Camila', 'Daniela', 'Eduarda', 'Fernanda', 'Gabriela', 'Helena', 'Isadora', 'Júlia', 'Larissa', 'Marina', 'Natália', 'Patrícia', 'Rafaela', 'Sabrina', 'Thaís', 'Vitória', 'Lucas', 'Mateus', 'Rodrigo', 'Tiago'];
-  const L = [], A = []; const m0 = mesDe(hoje());
+  const L = []; const m0 = mesDe(hoje());
   for (let k = 5; k >= 0; k--) {
-    const m = addMes(m0, -k); const ult = k === 0 ? +hoje().slice(8) : 28;
+    const m = addMes(m0, -k), ult = k === 0 ? +hoje().slice(8) : 28;
+    const dia = () => `${m}-${pad(1 + Math.floor(rnd() * ult))}`;
     const n = 7 + Math.floor(rnd() * 6) + (5 - k);
     for (let i = 0; i < n; i++) {
-      const dia = 1 + Math.floor(rnd() * ult), d = `${m}-${pad(Math.min(dia, ult))}`;
-      const sv = pick(['Tattoo personalizada', 'Tattoo personalizada', 'Tattoo personalizada', 'Combo promocional', 'Combo promocional', 'Flash', 'Retoque']);
-      const v = sv === 'Combo promocional' ? pick([22000, 25000, 20000]) : sv === 'Retoque' ? 6000 : sv === 'Flash' ? pick([16000, 18000, 23000]) : pick([25000, 30000, 35000, 45000, 60000, 80000]);
-      L.push({ id: uid(), data: d, tipo: 'entrada', valor: v, categoria: sv, forma: rnd() < .78 ? 'Pix' : 'Dinheiro', cliente: pick(nomes), origem: pick(['Instagram', 'Instagram', 'Instagram', 'Indicação', 'Indicação', 'WhatsApp', 'Site', 'Google', 'Já era cliente']), parte: 'integral', descricao: '' });
+      const sv = pick(['Tattoo', 'Tattoo', 'Tattoo', 'Combo promocional', 'Combo promocional', 'Flash']);
+      const v = sv === 'Combo promocional' ? pick([22000, 25000, 20000]) : sv === 'Flash' ? pick([16000, 18000, 23000]) : pick([25000, 30000, 35000, 45000, 60000, 80000]);
+      L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: v, categoria: sv, forma: rnd() < .78 ? 'Pix' : 'Dinheiro', cliente: pick(nomes), origem: pick(['Instagram', 'Instagram', 'Instagram', 'Indicação', 'Indicação', 'WhatsApp', 'Site', 'Google', 'Já era cliente']), parte: 'integral', descricao: '' });
     }
-    if (rnd() < .5) L.push({ id: uid(), data: `${m}-${pad(Math.min(15, ult))}`, tipo: 'entrada', valor: 4500, categoria: 'Venda de produtos', forma: 'Pix', cliente: '', origem: '', parte: 'integral', descricao: 'Pomada de cicatrização' });
-    const g = (dia, cat, v, desc) => L.push({ id: uid(), data: `${m}-${pad(Math.min(dia, ult))}`, tipo: 'saida', valor: v, categoria: cat, forma: 'Pix', descricao: desc });
-    g(3, 'Materiais descartáveis', 18000 + Math.floor(rnd() * 80) * 100, 'Cartuchos e luvas');
-    g(5, 'Aluguel', 35000, 'Aluguel da sala'); g(18, 'Materiais descartáveis', 9000, 'Filme e papel toalha');
-    g(5, 'Luz, água e internet', 15000, 'Internet e parte da luz'); g(10, 'Celular e apps', 6000, 'Plano do celular');
+    const nr = 1 + Math.floor(rnd() * 3);
+    for (let i = 0; i < nr; i++) L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: 0, categoria: 'Retoque', forma: null, cliente: pick(nomes), origem: 'Já era cliente', parte: 'integral', descricao: '' });
+    if (rnd() < .5) L.push({ id: uid(), data: dia(), tipo: 'entrada', valor: 4500, categoria: 'Venda de produtos', forma: 'Pix', cliente: '', origem: '', parte: 'integral', descricao: 'Pomada de cicatrização' });
+    const g = (d, cat, v, desc) => L.push({ id: uid(), data: `${m}-${pad(Math.min(d, ult))}`, tipo: 'saida', valor: v, categoria: cat, forma: 'Pix', descricao: desc });
+    g(3, 'Materiais descartáveis', 18000 + Math.floor(rnd() * 80) * 100, 'Cartuchos e luvas'); g(18, 'Materiais descartáveis', 9000, 'Filme e papel toalha');
+    g(5, 'Luz, água e internet', 15000, 'Internet e parte da luz');
     g(12, 'Higiene e esterilização', 5500, 'Álcool e desinfetante');
-    if (k % 2 === 0) g(8, 'Tintas', 16000, 'Preto tribal e cinza');
+    if (k % 2 === 0) g(8, 'Tintas', 16000, 'Preto e cinza');
     if (k % 3 === 1) g(20, 'Divulgação', 5000, 'Impulsionamento Instagram');
+    if (k % 2 === 1) g(15, 'Pomadas e pós-cuidado', 6000, 'Pomadas para clientes');
     if (k === 3) g(22, 'Equipamentos', 89000, 'Máquina pen nova');
-    if (k === 1) g(25, 'Cursos e eventos', 30000, 'Curso de fineline');
     L.push({ id: uid(), data: `${m}-${pad(Math.min(28, ult))}`, tipo: 'retirada', valor: 120000 + Math.floor(rnd() * 4) * 10000, forma: 'Pix', descricao: 'Para mim' });
   }
-  const futuros = [[3, 'Helena', 'Tattoo personalizada', 50000, 15000, 'Instagram'], [6, 'Marina', 'Tattoo personalizada', 70000, 20000, 'Indicação'], [10, 'Tiago', 'Combo promocional', 25000, 5000, 'Site'], [-2, 'Sabrina', 'Flash', 18000, 5000, 'Instagram']];
-  futuros.forEach(([dd, c, sv, tot, sinal, o]) => {
-    const t = new Date(); t.setDate(t.getDate() + dd); const ds = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
-    const a = { id: uid(), cliente: c, servico: sv, origem: o, data_sessao: ds, valor_total: tot, status: 'agendado', obs: '' }; A.push(a);
-    L.push({ id: uid(), data: hoje(), tipo: 'entrada', valor: sinal, categoria: sv, forma: 'Pix', cliente: c, origem: o, parte: 'sinal', atendimento_id: a.id, descricao: '' });
-  });
-  return { lancamentos: L, atendimentos: A, config: { meta_mensal: 400000, saldo_inicial: 50000 } };
+  return { lancamentos: L, atendimentos: [], config: { meta_mensal: 400000, saldo_inicial: 50000 } };
 }
 
 /* ================= cálculos ================= */
@@ -366,24 +337,22 @@ function resumo(ls) {
   const ent = soma(ls, l => l.tipo === 'entrada'), sai = soma(ls, l => l.tipo === 'saida'), ret = soma(ls, l => l.tipo === 'retirada');
   return { ent, sai, ret, res: ent - sai, caixa: ent - sai - ret };
 }
-function atendimentosDe(ls) {
-  // conta 1 por pagamento integral e 1 por "restante" (sessão concluída)
-  const fechados = ls.filter(l => l.tipo === 'entrada' && l.categoria !== 'Venda de produtos' && l.categoria !== 'Outros' && (l.parte === 'integral' || l.parte === 'restante'));
-  const valor = fechados.reduce((s, l) => {
-    if (l.parte === 'restante' && l.atendimento_id) { const a = S.atendimentos.find(x => x.id === l.atendimento_id); if (a) return s + a.valor_total; }
-    return s + l.valor;
-  }, 0);
-  return { n: fechados.length, valor, ticket: fechados.length ? Math.round(valor / fechados.length) : 0 };
+function sessoes(ls) {
+  const sess = ls.filter(l => l.tipo === 'entrada' && SESSAO.includes(l.categoria));
+  const pagas = sess.filter(l => l.valor > 0), gratis = sess.filter(l => l.categoria === 'Retoque' && !l.valor);
+  const receita = soma(pagas);
+  const material = soma(ls, l => l.tipo === 'saida' && DTIPO[l.categoria] === 'material');
+  const n = sess.length;
+  return {
+    n, pagas: pagas.length, gratis: gratis.length, receita, material,
+    ticket: pagas.length ? Math.round(receita / pagas.length) : 0,
+    matSessao: n ? Math.round(material / n) : 0,
+    custoRetoques: n ? Math.round((material / n) * gratis.length) : 0,
+    sobraPorPaga: pagas.length ? Math.round((receita - material) / pagas.length) : 0,
+    matPorPaga: pagas.length ? Math.round(material / pagas.length) : 0,
+    porServico: [...new Set(pagas.map(l => l.categoria))].map(c => { const x = pagas.filter(l => l.categoria === c); return [c, x.length, Math.round(soma(x) / x.length)]; }).sort((a, b) => b[1] - a[1])
+  };
 }
-function custoFixo(m) {
-  if (S.config.custo_fixo_mensal) return { v: S.config.custo_fixo_mensal, auto: false };
-  const ms = [1, 2, 3].map(k => addMes(m, -k)).filter(x => S.lancamentos.some(l => mesDe(l.data) === x));
-  const base = ms.length ? ms : [m];
-  const tot = soma(doPeriodo(base), l => l.tipo === 'saida' && DTIPO[l.categoria] === 'fixo');
-  return { v: Math.round(tot / base.length), auto: true, meses: base.length };
-}
-function pagoDe(a) { return soma(S.lancamentos, l => l.atendimento_id === a.id && l.tipo === 'entrada'); }
-const pendentes = () => S.atendimentos.filter(a => a.status === 'agendado').sort((a, b) => (a.data_sessao || '9').localeCompare(b.data_sessao || '9'));
 function saldoHoje() { const r = resumo(S.lancamentos.filter(l => l.data <= hoje())); return (S.config.saldo_inicial || 0) + r.caixa; }
 function agrupar(ls, key) {
   const m = new Map(); ls.forEach(l => { const k = l[key] || 'Não informado'; m.set(k, (m.get(k) || 0) + l.valor); });
@@ -392,27 +361,27 @@ function agrupar(ls, key) {
 
 /* ================= estado da tela ================= */
 let mes = mesDe(hoje()), view = 'inicio', filtro = 'todos', busca = '', periodo = 1;
-const TITULOS = { inicio: 'Início', lanc: 'Lançamentos', agenda: 'Sinais e sessões', rel: 'Relatórios', aj: 'Ajustes' };
+const TITULOS = { inicio: 'Início', lanc: 'Lançamentos', rel: 'Relatórios', aj: 'Ajustes' };
 function ir(v) {
   view = v;
   $$('.view').forEach(s => s.classList.toggle('hide', s.id !== 'v-' + v));
   $$('#tabs button').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#title').textContent = TITULOS[v];
-  $('#monthBox').classList.toggle('hide', v === 'agenda' || v === 'aj');
+  $('#monthBox').classList.toggle('hide', v === 'aj');
   try { sessionStorage.setItem('caixa-view', v); } catch (e) {}
   render(); scrollTo(0, 0);
 }
 function render() {
   $('#mLabel').textContent = nomeMes(mes);
   $('#mNext').disabled = mes >= mesDe(hoje());
-  ({ inicio: rInicio, lanc: rLanc, agenda: rAgenda, rel: rRel, aj: rAj })[view]();
+  ({ inicio: rInicio, lanc: rLanc, rel: rRel, aj: rAj })[view]();
 }
 
 /* ================= INÍCIO ================= */
 function rInicio() {
   const ls = doMes(mes), r = resumo(ls), ant = resumo(doMes(addMes(mes, -1)));
   const meta = S.config.meta_mensal || 0, nm = nomeMesSo(mes), atual = mes === mesDe(hoje());
-  const pend = pendentes(), aReceber = pend.reduce((s, a) => s + Math.max(0, a.valor_total - pagoDe(a)), 0);
+  const se = sessoes(ls);
   const tips = dicas(ls, r, ant);
   let cmp = '';
   if (ant.ent > 0) { const d = pct(r.ent - ant.ent, ant.ent); cmp = d >= 0 ? `Entrou ${d}% a mais que em ${nomeMesSo(addMes(mes, -1))}.` : `Entrou ${-d}% a menos que em ${nomeMesSo(addMes(mes, -1))}.`; }
@@ -429,16 +398,14 @@ function rInicio() {
     <button class="q-ret" data-novo="retirada"><i>↗</i>Retirada</button>
   </div>
   <div class="pair">
-    <div class="card stat"><div class="k">Você tirou para você</div><div class="v num" style="color:var(--ret)">${R(r.ret)}</div><div class="s">Ficou no estúdio: <b class="num">${R(r.caixa)}</b></div></div>
-    <div class="card stat"><div class="k">Dinheiro do estúdio hoje</div><div class="v num">${R(saldoHoje())}</div><div class="s">Tudo que entrou menos gastos e retiradas</div></div>
+    <div class="card stat"><div class="k">Você tirou para você</div><div class="v num" style="color:var(--ret)">${R0(r.ret)}</div><div class="s">Ficou no estúdio: <b class="num">${R(r.caixa)}</b></div></div>
+    <div class="card stat"><div class="k">Dinheiro do estúdio hoje</div><div class="v num">${R0(saldoHoje())}</div><div class="s">Tudo que entrou menos gastos e retiradas</div></div>
   </div>
   ${meta ? `<div class="card"><h2>Meta de ${nm}<small class="num">${R0(r.ent)} de ${R0(meta)}</small></h2><div class="bar"><i style="width:${Math.min(100, pct(r.ent, meta))}%"></i></div><div class="muted">${r.ent >= meta ? 'Meta batida! 🎉' : `Faltam <b class="num">${R(meta - r.ent)}</b> para a meta.`}</div></div>`
     : `<div class="card"><h2>Meta do mês</h2><p class="muted" style="margin:6px 0 12px">Defina quanto você quer faturar por mês e acompanhe aqui.</p><button class="btn sm" data-go="aj">Definir meta</button></div>`}
-  <div class="card"><h2>A receber<small>${pend.length} ${pend.length === 1 ? 'sessão' : 'sessões'} com sinal</small></h2>
-    <div class="v serif num" style="font-size:32px;margin-top:4px">${R(aReceber)}</div>
-    <div class="muted">Restante das sessões já marcadas.</div>
-    ${pend.slice(0, 3).map(a => `<div class="muted" style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;color:var(--ink)"><span>${a.data_sessao ? dataCurta(a.data_sessao) : '--'} · ${esc(a.cliente)}</span><b class="num">${R(Math.max(0, a.valor_total - pagoDe(a)))}</b></div>`).join('')}
-    ${pend.length ? `<button class="btn sm" style="margin-top:12px" data-go="agenda">Ver sinais e sessões</button>` : ''}
+  <div class="card"><h2>Material de ${nm}<small>${se.n} ${se.n === 1 ? 'sessão' : 'sessões'}</small></h2>
+    <div class="kpis"><div><span>Gasto com material</span><b class="num">${R0(se.material)}</b></div><div><span>Por sessão, em média</span><b class="num">${R0(se.matSessao)}</b></div><div><span>Retoques grátis</span><b class="num">${se.gratis}</b></div><div><span>Sobra por tattoo paga</span><b class="num">${R0(se.sobraPorPaga)}</b></div></div>
+    <button class="btn sm" style="margin-top:12px" data-go="rel">Ver detalhes em Relatórios</button>
   </div>
   ${tips.length ? `<div class="card"><h2>Resumo do mês</h2><ul class="tips" style="margin-top:12px">${tips.map((t, i) => `<li><span>${i + 1}</span><div>${t}</div></li>`).join('')}</ul></div>` : ''}`;
 }
@@ -450,8 +417,9 @@ function dicas(ls, r, ant) {
   const ents = ls.filter(l => l.tipo === 'entrada' && l.origem);
   const org = agrupar(ents, 'origem');
   if (org.length) t.push(`A maior parte do dinheiro veio de clientes que chegaram pelo <b>${esc(org[0][0])}</b> (${pct(org[0][1], soma(ents))}%).`);
-  const at = atendimentosDe(ls);
-  if (at.n) t.push(`Você fez <b>${at.n} ${at.n === 1 ? 'atendimento' : 'atendimentos'}</b>, e cada um rendeu em média <b>${R0(at.ticket)}</b>.`);
+  const se = sessoes(ls);
+  if (se.pagas) t.push(`Você fez <b>${se.pagas} ${se.pagas === 1 ? 'tattoo paga' : 'tattoos pagas'}</b>${se.gratis ? ` e <b>${se.gratis} ${se.gratis === 1 ? 'retoque grátis' : 'retoques grátis'}</b>` : ''}. Cada tattoo paga rendeu em média <b>${R0(se.ticket)}</b>.`);
+  if (se.material && se.receita) t.push(`Material levou <b>${pct(se.material, se.receita)}%</b> do que você cobrou pelas tattoos.`);
   if (r.ret > r.res && r.res > 0) t.push(`Você retirou mais do que o estúdio lucrou. Cuidado para não usar a reserva do estúdio.`);
   if (r.res < 0) t.push(`Os gastos passaram do que entrou. Veja em <b>Relatórios</b> para onde foi o dinheiro.`);
   return t.slice(0, 4);
@@ -475,31 +443,10 @@ function rLanc() {
 }
 function rowHTML(l) {
   const ic = l.tipo === 'entrada' ? '+' : l.tipo === 'saida' ? '−' : '↗';
-  const t = l.tipo === 'entrada' ? (l.cliente || l.categoria || 'Entrada') : l.tipo === 'saida' ? l.categoria || 'Gasto' : 'Retirada para você';
-  const parte = l.parte === 'sinal' ? 'Sinal · ' : l.parte === 'restante' ? 'Restante · ' : '';
+  const t = l.tipo === 'entrada' ? (l.cliente || (l.categoria === 'Retoque' && !l.valor ? 'Retoque grátis' : l.categoria) || 'Entrada') : l.tipo === 'saida' ? l.categoria || 'Gasto' : 'Retirada para você';
+  const parte = l.categoria === 'Retoque' && !l.valor && l.cliente ? 'Grátis · ' : '';
   const d = l.tipo === 'entrada' ? `${parte}${l.categoria || ''}${l.forma ? ' · ' + l.forma : ''}` : `${l.descricao || ''}${l.forma ? (l.descricao ? ' · ' : '') + l.forma : ''}`;
-  return `<button class="row t-${l.tipo}" data-edit="${esc(l.id)}"><span class="ic">${ic}</span><span><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></span><span class="val num">${l.tipo === 'entrada' ? '+' : '−'} ${R(l.valor)}</span></button>`;
-}
-
-/* ================= AGENDA (sinais) ================= */
-function rAgenda() {
-  const pend = pendentes(), h = hoje();
-  const tot = pend.reduce((s, a) => s + Math.max(0, a.valor_total - pagoDe(a)), 0);
-  const conc = S.atendimentos.filter(a => a.status !== 'agendado').sort((a, b) => (b.data_sessao || '').localeCompare(a.data_sessao || '')).slice(0, 8);
-  $('#v-agenda').innerHTML = `
-  <div class="card"><h2>A receber<small>${pend.length} ${pend.length === 1 ? 'sessão' : 'sessões'}</small></h2><div class="serif num" style="font-size:36px;font-weight:600">${R(tot)}</div>
-  <p class="why">Quando a cliente paga o <b>sinal</b>, registre como entrada e escolha "Só o sinal". A sessão aparece aqui até você receber o restante.</p>
-  <button class="btn pri" style="width:100%;margin-top:12px" data-novo="sinal">+ Novo sinal recebido</button></div>
-  <div class="ag">${pend.length ? pend.map(a => {
-    const pago = pagoDe(a), falta = Math.max(0, a.valor_total - pago), atrasado = a.data_sessao && a.data_sessao < h;
-    const dt = a.data_sessao ? new Date(a.data_sessao + 'T12:00') : null;
-    return `<div class="agc"><div class="h"><div><b>${esc(a.cliente)}</b><div class="muted">${esc(a.servico || '')}${atrasado ? ' · <span class="late">sessão já passou</span>' : ''}</div></div>
-      ${dt ? `<div class="date">${dt.getDate()}<small>${dt.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small></div>` : ''}</div>
-      <div class="paid"><i style="width:${pct(pago, a.valor_total)}%"></i></div>
-      <div class="muted">Pagou <b class="num" style="color:var(--in)">${R(pago)}</b> de <b class="num">${R(a.valor_total)}</b> · falta <b class="num" style="color:var(--ink)">${R(falta)}</b></div>
-      <div class="acts"><button class="btn sm pri" data-rec="${esc(a.id)}">Receber restante</button><button class="btn sm" data-ed-at="${esc(a.id)}">Editar</button><button class="btn sm danger" data-canc="${esc(a.id)}">Cancelou</button></div></div>`;
-  }).join('') : `<div class="empty"><b>Nenhum sinal pendente</b>Quando receber um sinal, ele aparece aqui.</div>`}</div>
-  ${conc.length ? `<div class="card"><h2>Últimas sessões</h2>${conc.map(a => `<div class="muted" style="display:flex;justify-content:space-between;gap:8px;margin-top:10px"><span>${a.data_sessao ? dataCurta(a.data_sessao) : ''} · ${esc(a.cliente)}</span><span>${a.status === 'cancelado' ? 'Cancelou (sinal ficou)' : 'Concluída'}</span></div>`).join('')}</div>` : ''}`;
+  return `<button class="row t-${l.tipo}" data-edit="${esc(l.id)}"><span class="ic">${ic}</span><span><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></span><span class="val num">${l.tipo === 'entrada' && !l.valor ? 'grátis' : (l.tipo === 'entrada' ? '+ ' : '− ') + R(l.valor)}</span></button>`;
 }
 
 /* ================= RELATÓRIOS ================= */
@@ -508,20 +455,13 @@ function rRel() {
   const ls = doPeriodo(ms), r = resumo(ls);
   const nomeP = periodo === 1 ? nomeMesSo(mes) : `${periodo} meses até ${nomeMesSo(mes)}`;
   const gastos = agrupar(ls.filter(l => l.tipo === 'saida'), 'categoria');
-  const ents = ls.filter(l => l.tipo === 'entrada');
+  const ents = ls.filter(l => l.tipo === 'entrada' && l.valor > 0);
   const porServ = agrupar(ents, 'categoria'), porOrig = agrupar(ents.filter(l => l.categoria !== 'Venda de produtos'), 'origem'), porForma = agrupar(ents, 'forma');
-  const at = atendimentosDe(ls);
-  const material = soma(ls, l => l.tipo === 'saida' && DTIPO[l.categoria] === 'material');
-  const matPor = at.n ? Math.round(material / at.n) : 0;
-  const cf = custoFixo(mes);
-  const margem = at.ticket - matPor;
-  const pe = cf.v > 0 && margem > 0 ? Math.ceil(cf.v / margem) : 0;
-  const atMes = atendimentosDe(doMes(mes)).n;
+  const se = sessoes(ls);
   const six = Array.from({ length: 6 }, (_, i) => addMes(mes, i - 5));
   const sixR = six.map(m => resumo(doMes(m)));
   const mx = Math.max(1, ...sixR.map(x => Math.max(x.ent, x.sai + x.ret)));
   const bars = (rows, total, cor) => rows.length ? `<div class="hb">${rows.map(([n, v], i) => `<div class="r"><span class="n">${esc(n)}</span><span class="p num">${R0(v)} · ${pct(v, total)}%</span><span class="tr"><i style="width:${Math.max(2, pct(v, rows[0][1]))}%;background:${typeof cor === 'function' ? cor(i) : cor}"></i></span></div>`).join('')}</div>` : '<p class="muted" style="margin:10px 0 0">Nada registrado no período.</p>';
-  const comp = cf.v > 0 && at.ticket ? `<div class="be" aria-label="${pe} atendimentos necessários">${Array.from({ length: Math.min(40, Math.max(pe, atMes)) }, (_, i) => `<i class="${i < atMes ? 'on' : ''} ${i < pe && i >= atMes ? 'need' : ''}"></i>`).join('')}</div>` : '';
 
   $('#v-rel').innerHTML = `
   <div class="chips" role="group" aria-label="Período">${[[1, 'Este mês'], [3, '3 meses'], [6, '6 meses'], [12, '12 meses']].map(([k, n]) => `<button class="chip" data-per="${k}" aria-pressed="${periodo === k}">${n}</button>`).join('')}</div>
@@ -549,44 +489,45 @@ function rRel() {
 
   <div class="card"><h2>Formas de pagamento</h2>${bars(porForma, r.ent, 'var(--acc)')}</div>
 
-  <div class="card"><h2>Números do estúdio<small>${esc(nomeP)}</small></h2>
-    <div class="kpis">
-      <div><span>Atendimentos</span><b class="num">${at.n}</b></div>
-      <div><span>Valor médio por atendimento</span><b class="num">${R0(at.ticket)}</b></div>
-      <div><span>Material por atendimento</span><b class="num">${R0(matPor)}</b></div>
-      <div><span>Contas fixas por mês</span><b class="num">${R0(cf.v)}</b></div>
+  <div class="card"><h2>Material e preços<small>${esc(nomeP)}</small></h2>
+    ${se.n ? `<div class="kpis">
+      <div><span>Gasto com material</span><b class="num">${R0(se.material)}</b></div>
+      <div><span>Sessões feitas</span><b class="num">${se.n}</b></div>
+      <div><span>Material por sessão</span><b class="num">${R0(se.matSessao)}</b></div>
+      <div><span>Retoques grátis</span><b class="num">${se.gratis}</b></div>
     </div>
-    <p class="why"><b>Valor médio</b>: quanto cada cliente pagou, em média. <b>Material por atendimento</b>: quanto você gasta de agulha, tinta e higiene em cada sessão. <b>Contas fixas</b>: aluguel, luz, internet e celular${cf.auto ? `, calculadas pela média dos últimos ${cf.meses} ${cf.meses === 1 ? 'mês' : 'meses'}` : ', definidas por você em Ajustes'}.</p>
+    <p class="why">Somando agulhas, tintas, higiene e pomadas, cada sessão gastou em média <b>${R0(se.matSessao)}</b> de material${se.gratis ? `. Os <b>${se.gratis} ${se.gratis === 1 ? 'retoque grátis' : 'retoques grátis'}</b> usaram cerca de <b>${R0(se.custoRetoques)}</b> de material, que sai do bolso das tattoos pagas` : ''}.</p>
+    ${se.pagas ? `<div class="kpis"><div><span>Preço médio cobrado</span><b class="num">${R0(se.ticket)}</b></div><div><span>Sobra por tattoo paga</span><b class="num" style="color:${se.sobraPorPaga > 0 ? 'var(--in)' : 'var(--out)'}">${R0(se.sobraPorPaga)}</b></div></div>
+    <p class="why"><b>Sobra por tattoo paga</b> é o preço médio menos todo o material do período, incluindo o dos retoques grátis. De cada tattoo paga, <b>${pct(se.matPorPaga, se.ticket)}%</b> vai para material${se.gratis ? ` (sem os retoques, seriam ${pct(se.matPorPaga - Math.round(se.custoRetoques / se.pagas), se.ticket)}%)` : ''}.</p>` : ''}`
+    : `<p class="muted" style="margin:8px 0 0">Registre as tattoos e os gastos com material para ver esses números.</p>`}
   </div>
 
-  <div class="card"><h2>Quantas tattoos pagam as contas</h2>
-    ${pe ? `<div class="serif num" style="font-size:40px;font-weight:600;margin-top:6px">${pe} ${pe === 1 ? 'atendimento' : 'atendimentos'} <span class="muted" style="font:500 15px Manrope">por mês</span></div>${comp}
-    <p class="why">Cada atendimento deixa, em média, <b>${R0(margem)}</b> depois de pagar o material. Para cobrir <b>${R0(cf.v)}</b> de contas fixas, você precisa de <b>${pe}</b>. Em ${nomeMesSo(mes)} você fez <b>${atMes}</b>${atMes >= pe ? ': contas pagas, o resto é lucro! 🎉' : `: faltam <b>${pe - atMes}</b>.`}</p>`
-    : `<p class="muted" style="margin:8px 0 0">Registre algumas entradas e as contas fixas (aluguel, luz, internet) para ver esse cálculo.</p>`}
-  </div>`;
+  ${se.porServico.length ? `<div class="card"><h2>Vale a pena cada tipo de serviço?<small>depois do material</small></h2>
+    <div class="hb">${se.porServico.map(([c, n, pm]) => { const sob = pm - se.matPorPaga; return `<div class="r"><span class="n">${esc(c)} <span class="muted">· ${n}x</span></span><span class="p num">cobra ${R0(pm)} · sobra <b style="color:${sob > 0 ? 'var(--in)' : 'var(--out)'}">${R0(sob)}</b></span><span class="tr"><i style="width:${Math.max(2, pct(Math.max(0, sob), se.porServico.reduce((m, x) => Math.max(m, x[2]), 1)))}%;background:var(--in)"></i></span></div>`; }).join('')}</div>
+    <p class="why">Mostra quanto sobra, em média, em cada tipo de serviço depois de pagar o material (já contando os retoques grátis). É uma estimativa: o material é dividido igualmente entre as sessões. Se um serviço sobra pouco, pode ser hora de rever o preço dele.</p>
+  </div>` : ''}
+</div>`;
 }
 
 /* ================= AJUSTES ================= */
 function rAj() {
-  const c = S.config, cf = custoFixo(mes);
+  const c = S.config;
   $('#v-aj').innerHTML = `
   <div class="card fg">
     <h2>Metas e números</h2>
     <label class="fl">Meta de faturamento por mês<em>Quanto você quer que entre por mês.</em><div class="money"><span>R$</span><input class="inp" id="cMeta" inputmode="decimal" value="${fmtMoneyInput(c.meta_mensal || 0)}" placeholder="0"></div></label>
-    <label class="fl">Contas fixas por mês<em>Deixe vazio para o app calcular sozinho (hoje: ${R0(cf.auto ? cf.v : custoFixoAuto())}).</em><div class="money"><span>R$</span><input class="inp" id="cFixo" inputmode="decimal" value="${fmtMoneyInput(c.custo_fixo_mensal || 0)}" placeholder="automático"></div></label>
     <label class="fl">Dinheiro que o estúdio já tinha<em>Quanto tinha guardado quando começou a usar o app.</em><div class="money"><span>R$</span><input class="inp" id="cSaldo" inputmode="decimal" value="${fmtMoneyInput(c.saldo_inicial || 0)}" placeholder="0"></div></label>
     <button class="btn pri" id="cSalvar">Salvar</button>
   </div>
   <div class="card"><h2>Como usar</h2><ul class="tips" style="margin-top:12px">
-    <li><span>1</span><div><b>Recebeu?</b> Toque no + e registre uma <b>Entrada</b>. Se for sinal, escolha "Só o sinal".</div></li>
-    <li><span>2</span><div><b>Comprou algo para o estúdio?</b> Registre um <b>Gasto</b> na categoria certa.</div></li>
+    <li><span>1</span><div><b>Fez uma tattoo?</b> Toque no + e registre uma <b>Entrada</b>. Retoque grátis também: escolha <b>Retoque</b> e marque <b>Grátis</b>.</div></li>
+    <li><span>2</span><div><b>Comprou material?</b> Registre um <b>Gasto</b> na categoria certa. É assim que o app calcula quanto cada tattoo gasta.</div></li>
     <li><span>3</span><div><b>Pegou dinheiro para você?</b> Registre uma <b>Retirada</b>. Assim o app separa o dinheiro do estúdio do seu.</div></li>
     <li><span>4</span><div>No fim do mês, olhe os <b>Relatórios</b>.</div></li>
   </ul></div>
   <div class="card fg"><h2>Cópia de segurança</h2><p class="muted" style="margin:0">Baixe uma planilha com todos os lançamentos. Abre no Excel e no Google Planilhas.</p><button class="btn" id="exp">Baixar planilha (CSV)</button></div>
   ${DEMO ? `<div class="card fg"><h2>Demonstração</h2><button class="btn" id="resetDemo">Recomeçar dados de exemplo</button></div>` : `<button class="btn danger" id="sair">Sair do app</button>`}`;
 }
-function custoFixoAuto() { const s = S.config.custo_fixo_mensal; S.config.custo_fixo_mensal = 0; const v = custoFixo(mes).v; S.config.custo_fixo_mensal = s; return v; }
 function exportarCSV() {
   const head = ['data', 'tipo', 'valor', 'categoria', 'forma', 'cliente', 'origem', 'parte', 'descricao'];
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -606,27 +547,23 @@ function abrirSheet(html) {
 }
 function fecharSheet() { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow = ''; }
 
-function formLanc({ tipo = 'entrada', l = null, sinal = false, at = null, restante = false } = {}) {
+function formLanc({ tipo = 'entrada', l = null } = {}) {
   const ed = !!l; l = l || {};
-  const titulo = ed ? 'Editar lançamento' : restante ? 'Receber restante' : sinal ? 'Sinal recebido' : 'Novo lançamento';
-  const sw = ed || restante || sinal ? '' : `<div class="typeswitch" role="group">${[['entrada', 'Entrada'], ['saida', 'Gasto'], ['retirada', 'Retirada']].map(([k, n]) => `<button type="button" data-tipo="${k}" aria-pressed="${k === tipo}">${n}</button>`).join('')}</div>`;
-  const falta = at ? Math.max(0, at.valor_total - pagoDe(at)) : 0;
-  const valor = ed ? l.valor : restante ? falta : 0;
+  const sw = ed ? '' : `<div class="typeswitch" role="group">${[['entrada', 'Entrada'], ['saida', 'Gasto'], ['retirada', 'Retirada']].map(([k, n]) => `<button type="button" data-tipo="${k}" aria-pressed="${k === tipo}">${n}</button>`).join('')}</div>`;
+  const serv = SERVICOS.includes(l.categoria) ? l.categoria : 'Tattoo', gratis = !ed || (serv === 'Retoque' && !l.valor);
   const ent = `
-    ${restante ? `<p class="hint">${esc(at.cliente)} · ${esc(at.servico || '')}. Total combinado ${R(at.valor_total)}, já pagou ${R(pagoDe(at))}.</p>` : ''}
-    ${!restante ? `<label class="fl">Cliente<input class="inp" id="fCli" value="${esc(l.cliente || at?.cliente || '')}" placeholder="Nome da cliente" autocomplete="off"></label>` : ''}
-    ${!restante ? `<div class="fl">Serviço${opts('serv', SERVICOS, l.categoria || at?.servico || 'Tattoo personalizada')}</div>` : ''}
-    <div class="fl">Forma de pagamento${opts('forma', FORMAS, l.forma || 'Pix')}</div>
-    ${!restante ? `<div class="fl">Como a cliente chegou?<em>Ajuda a saber qual divulgação funciona.</em>${opts('orig', ORIGENS, l.origem || at?.origem || '')}</div>` : ''}
-    ${!ed && !restante ? `<div class="fl">Pagamento${opts('parte', ['Pagou tudo', 'Só o sinal'], sinal ? 'Só o sinal' : 'Pagou tudo')}</div>
-      <div id="sinalBox" class="fg ${sinal ? '' : 'hide'}"><div class="r2"><label class="fl">Valor total combinado<div class="money"><span>R$</span><input class="inp" id="fTotal" inputmode="decimal" placeholder="0" style="font-size:20px;min-height:50px"></div></label><label class="fl">Data da sessão<input class="inp" type="date" id="fSessao"></label></div></div>` : ''}`;
+    <div class="fl">Serviço${opts('serv', SERVICOS, serv)}</div>
+    <div class="fl hide" id="gratisBox">Retoque${opts('gratis', ['Grátis', 'Cobrei'], gratis ? 'Grátis' : 'Cobrei')}</div>
+    <label class="fl">Cliente<em>opcional</em><input class="inp" id="fCli" value="${esc(l.cliente || '')}" placeholder="Nome da cliente" autocomplete="off"></label>
+    <div class="fl pago">Forma de pagamento${opts('forma', FORMAS, l.forma || 'Pix')}</div>
+    <div class="fl">Como a cliente chegou?<em>opcional · ajuda a saber qual divulgação funciona</em>${opts('orig', ORIGENS, l.origem || '')}</div>`;
   const sai = `<div class="fl">Categoria<div class="opts" role="group" data-name="cat">${DESPESAS.map(([n, , d]) => `<button type="button" class="opt" data-v="${esc(n)}" aria-pressed="${n === (l.categoria || '')}" title="${esc(d)}">${esc(n)}</button>`).join('')}</div></div>
     <div class="fl">Forma de pagamento${opts('formaS', FORMAS, l.forma || 'Pix')}</div>`;
-  const ret = `<p class="hint">Dinheiro que você tirou do estúdio para você: contas pessoais, salário, etc. Não é gasto do estúdio.</p><div class="fl">Forma${opts('formaR', FORMAS, l.forma || 'Pix')}</div>`;
-  abrirSheet(`<h2 id="shTitle">${titulo}<button type="button" data-close aria-label="Fechar">×</button></h2>
-  <form class="fg" id="fLanc" data-tipo="${tipo}" data-id="${esc(l.id || '')}" data-at="${esc(at?.id || l.atendimento_id || '')}" data-rest="${restante ? 1 : ''}">
+  const ret = `<p class="hint">Dinheiro que você tirou do estúdio para você. Não é gasto do estúdio.</p><div class="fl">Forma${opts('formaR', FORMAS, l.forma || 'Pix')}</div>`;
+  abrirSheet(`<h2 id="shTitle">${ed ? 'Editar lançamento' : 'Novo lançamento'}<button type="button" data-close aria-label="Fechar">×</button></h2>
+  <form class="fg" id="fLanc" data-tipo="${tipo}" data-id="${esc(l.id || '')}">
     ${sw}
-    <label class="fl">${restante ? 'Valor recebido agora' : 'Valor'}<div class="money"><span>R$</span><input class="inp focus" id="fVal" inputmode="decimal" placeholder="0" value="${fmtMoneyInput(valor)}" required></div></label>
+    <label class="fl pago">Valor<div class="money"><span>R$</span><input class="inp focus" id="fVal" inputmode="decimal" placeholder="0" value="${fmtMoneyInput(l.valor || 0)}"></div></label>
     <label class="fl">Data<input class="inp" type="date" id="fData" value="${esc(l.data || hoje())}" required></label>
     <div id="bx-entrada" class="fg ${tipo === 'entrada' ? '' : 'hide'}">${tipo === 'entrada' || !ed ? ent : ''}</div>
     <div id="bx-saida" class="fg ${tipo === 'saida' ? '' : 'hide'}">${tipo === 'saida' || !ed ? sai : ''}</div>
@@ -634,52 +571,35 @@ function formLanc({ tipo = 'entrada', l = null, sinal = false, at = null, restan
     <label class="fl">Observação<em>opcional</em><input class="inp" id="fDesc" value="${esc(l.descricao || '')}" placeholder="${tipo === 'saida' ? 'Ex.: cartuchos RL 3' : 'Ex.: rosa no antebraço'}"></label>
     <div class="sacts">${ed ? `<button type="button" class="btn danger" id="fDel">Apagar</button>` : ''}<button class="btn pri" type="submit">Salvar</button></div>
   </form>`);
+  atualizarGratis();
 }
-function formAtend(a) {
-  abrirSheet(`<h2 id="shTitle">Editar sessão<button type="button" data-close aria-label="Fechar">×</button></h2>
-  <form class="fg" id="fAt" data-id="${esc(a.id)}">
-    <label class="fl">Cliente<input class="inp" id="aCli" value="${esc(a.cliente)}" required></label>
-    <div class="r2"><label class="fl">Valor total<div class="money"><span>R$</span><input class="inp" id="aTot" inputmode="decimal" value="${fmtMoneyInput(a.valor_total)}" style="font-size:20px;min-height:50px"></div></label>
-    <label class="fl">Data da sessão<input class="inp" type="date" id="aData" value="${esc(a.data_sessao || '')}"></label></div>
-    <div class="fl">Serviço${opts('aserv', SERVICOS, a.servico)}</div>
-    <div class="sacts"><button type="button" class="btn danger" id="aDel">Apagar sessão</button><button class="btn pri" type="submit">Salvar</button></div>
-  </form>`);
+// retoque grátis: esconde valor e forma de pagamento
+function atualizarGratis() {
+  const f = $('#fLanc'); if (!f) return;
+  const ret = f.dataset.tipo === 'entrada' && val('serv') === 'Retoque';
+  const g = ret && val('gratis') === 'Grátis';
+  $('#gratisBox')?.classList.toggle('hide', !ret);
+  $$('.pago', f).forEach(el => el.classList.toggle('hide', g));
 }
 
 async function enviarLanc(f) {
-  const tipo = f.dataset.tipo, id = f.dataset.id || uid(), valor = parseMoney($('#fVal').value), data = $('#fData').value;
-  if (!valor) { toast('Coloque o valor'); $('#fVal').focus(); return; }
+  const tipo = f.dataset.tipo, id = f.dataset.id || uid(), data = $('#fData').value;
+  const gratis = tipo === 'entrada' && val('serv') === 'Retoque' && val('gratis') === 'Grátis';
+  const valor = gratis ? 0 : parseMoney($('#fVal').value);
+  if (!valor && !gratis) { toast('Coloque o valor'); $('#fVal').focus(); return; }
   if (!data) { toast('Escolha a data'); return; }
-  const desc = $('#fDesc').value.trim();
   const old = S.lancamentos.find(x => x.id === f.dataset.id) || {};
-  const lanc = { ...old, id, data, tipo, valor, descricao: desc };
-  const ats = [];
-  if (tipo === 'entrada') {
-    const at = S.atendimentos.find(x => x.id === f.dataset.at);
-    if (f.dataset.rest) {
-      Object.assign(lanc, { categoria: at.servico, forma: val('forma'), cliente: at.cliente, origem: at.origem, parte: 'restante', atendimento_id: at.id });
-      if (pagoDe(at) + valor >= at.valor_total) ats.push({ ...at, status: 'concluido' });
-    } else {
-      Object.assign(lanc, { categoria: val('serv'), forma: val('forma'), cliente: $('#fCli')?.value.trim() || '', origem: val('orig') });
-      if (!f.dataset.id) {
-        if (val('parte') === 'Só o sinal') {
-          const total = parseMoney($('#fTotal').value);
-          if (!lanc.cliente) { toast('Coloque o nome da cliente'); return; }
-          if (total && total < valor) { toast('O total precisa ser maior que o sinal'); return; }
-          const na = { id: uid(), cliente: lanc.cliente, servico: lanc.categoria, origem: lanc.origem, data_sessao: $('#fSessao').value || null, valor_total: total || valor, status: 'agendado', obs: '' };
-          ats.push(na); Object.assign(lanc, { parte: 'sinal', atendimento_id: na.id });
-        } else Object.assign(lanc, { parte: 'integral', atendimento_id: null });
-      }
-    }
-  } else if (tipo === 'saida') {
+  const lanc = { ...old, id, data, tipo, valor, descricao: $('#fDesc').value.trim(), parte: 'integral', atendimento_id: null };
+  if (tipo === 'entrada') Object.assign(lanc, { categoria: val('serv'), forma: gratis ? null : val('forma'), cliente: $('#fCli')?.value.trim() || '', origem: val('orig') });
+  else if (tipo === 'saida') {
     const cat = val('cat'); if (!cat) { toast('Escolha a categoria'); return; }
-    Object.assign(lanc, { categoria: cat, forma: val('formaS'), cliente: null, origem: null, parte: null, atendimento_id: null });
-  } else Object.assign(lanc, { categoria: null, forma: val('formaR'), cliente: null, origem: null, parte: null, atendimento_id: null });
+    Object.assign(lanc, { categoria: cat, forma: val('formaS'), cliente: null, origem: null, parte: null });
+  } else Object.assign(lanc, { categoria: null, forma: val('formaR'), cliente: null, origem: null, parte: null });
   const btn = $('button[type=submit]', f); btn.disabled = true;
   try {
-    await salvar({ lancamentos: [lanc], atendimentos: ats });
+    await salvar({ lancamentos: [lanc] });
     fecharSheet(); mes = mesDe(data); render();
-    toast(tipo === 'entrada' ? (lanc.parte === 'sinal' ? 'Sinal registrado' : 'Entrada registrada') : tipo === 'saida' ? 'Gasto registrado' : 'Retirada registrada');
+    toast(tipo === 'entrada' ? (gratis ? 'Retoque grátis registrado' : 'Entrada registrada') : tipo === 'saida' ? 'Gasto registrado' : 'Retirada registrada');
   } catch (e) { if (e.message !== 'login') toast(e.message || 'Não foi possível salvar'); btn.disabled = false; }
 }
 
@@ -690,22 +610,15 @@ document.addEventListener('click', async e => {
   if (b.closest('#tabs')) return ir(b.dataset.v);
   if (b.dataset.go) return ir(b.dataset.go);
   if (b.dataset.close !== undefined) return fecharSheet();
-  if (b.dataset.novo) return b.dataset.novo === 'sinal' ? formLanc({ tipo: 'entrada', sinal: true }) : formLanc({ tipo: b.dataset.novo });
+  if (b.dataset.novo) return formLanc({ tipo: b.dataset.novo });
   if (b.dataset.f) { filtro = b.dataset.f; return rLanc(); }
   if (b.dataset.per) { periodo = +b.dataset.per; return rRel(); }
   if (b.dataset.edit) { const l = S.lancamentos.find(x => x.id === b.dataset.edit); if (l) formLanc({ tipo: l.tipo, l }); return; }
-  if (b.dataset.rec) { const at = S.atendimentos.find(x => x.id === b.dataset.rec); return formLanc({ tipo: 'entrada', at, restante: true }); }
-  if (b.dataset.edAt) { const at = S.atendimentos.find(x => x.id === b.dataset.edAt); return formAtend(at); }
-  if (b.dataset.canc) {
-    const at = S.atendimentos.find(x => x.id === b.dataset.canc);
-    abrirSheet(`<h2 id="shTitle">Cliente cancelou?<button type="button" data-close aria-label="Fechar">×</button></h2><div class="fg"><p class="hint">${esc(at.cliente)} pagou ${R(pagoDe(at))} de sinal. A sessão sai da lista de "a receber" e o sinal continua contando como entrada.</p><div class="sacts"><button class="btn" data-close>Voltar</button><button class="btn pri" id="confCanc" data-id="${esc(at.id)}">Sim, cancelou</button></div></div>`);
-    return;
-  }
-  if (b.id === 'confCanc') { const at = S.atendimentos.find(x => x.id === b.dataset.id); try { await salvar({ atendimentos: [{ ...at, status: 'cancelado' }] }); fecharSheet(); render(); toast('Sessão cancelada'); } catch (er) { toast(er.message); } return; }
   if (b.dataset.tipo) {
     const f = $('#fLanc'); f.dataset.tipo = b.dataset.tipo;
     $$('.typeswitch button').forEach(x => x.setAttribute('aria-pressed', x === b));
     ['entrada', 'saida', 'retirada'].forEach(k => $('#bx-' + k).classList.toggle('hide', k !== b.dataset.tipo));
+    atualizarGratis();
     $('#fDesc').placeholder = b.dataset.tipo === 'saida' ? 'Ex.: cartuchos RL 3' : b.dataset.tipo === 'retirada' ? 'Ex.: conta de luz de casa' : 'Ex.: rosa no antebraço';
     return;
   }
@@ -714,13 +627,12 @@ document.addEventListener('click', async e => {
     const was = b.getAttribute('aria-pressed') === 'true';
     $$('.opt', g).forEach(x => x.setAttribute('aria-pressed', 'false'));
     b.setAttribute('aria-pressed', g.dataset.name === 'orig' && was ? 'false' : 'true');
-    if (g.dataset.name === 'parte') $('#sinalBox').classList.toggle('hide', b.dataset.v !== 'Só o sinal');
+    if (g.dataset.name === 'serv' || g.dataset.name === 'gratis') atualizarGratis();
     return;
   }
   if (b.id === 'fDel') { const f = $('#fLanc'); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Toque de novo para apagar'; return; } try { await apagarLanc(f.dataset.id); fecharSheet(); render(); toast('Lançamento apagado'); } catch (er) { toast(er.message); } return; }
-  if (b.id === 'aDel') { const f = $('#fAt'); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Apaga a sessão e os pagamentos dela. Tocar de novo?'; return; } try { await apagarAtend(f.dataset.id); fecharSheet(); render(); toast('Sessão apagada'); } catch (er) { toast(er.message); } return; }
   if (b.id === 'cSalvar') {
-    try { await salvarConfig({ meta_mensal: parseMoney($('#cMeta').value), custo_fixo_mensal: parseMoney($('#cFixo').value), saldo_inicial: parseMoney($('#cSaldo').value) }); toast('Ajustes salvos'); rAj(); } catch (er) { toast(er.message); }
+    try { await salvarConfig({ meta_mensal: parseMoney($('#cMeta').value), saldo_inicial: parseMoney($('#cSaldo').value) }); toast('Ajustes salvos'); rAj(); } catch (er) { toast(er.message); }
     return;
   }
   if (b.id === 'exp') return exportarCSV();
@@ -733,11 +645,6 @@ document.addEventListener('click', async e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'fLanc') enviarLanc(e.target);
-  if (e.target.id === 'fAt') {
-    const f = e.target, a = S.atendimentos.find(x => x.id === f.dataset.id);
-    const na = { ...a, cliente: $('#aCli').value.trim() || a.cliente, valor_total: parseMoney($('#aTot').value), data_sessao: $('#aData').value || null, servico: val('aserv') || a.servico };
-    salvar({ atendimentos: [na] }).then(() => { fecharSheet(); render(); toast('Sessão atualizada'); }).catch(er => toast(er.message));
-  }
   if (e.target.id === 'loginForm') entrar();
 });
 document.addEventListener('input', e => { if (e.target.id === 'busca') { busca = e.target.value; const pos = e.target.selectionStart; rLanc(); const i = $('#busca'); i.focus(); i.setSelectionRange(pos, pos); } });
